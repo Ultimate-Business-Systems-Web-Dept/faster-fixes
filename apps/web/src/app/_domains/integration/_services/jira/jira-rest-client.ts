@@ -224,7 +224,9 @@ export async function listJiraEpics(
   const data = await jiraRequest<JiraSearchResponse>(
     accessToken,
     cloudId,
-    `/rest/api/3/search?${params.toString()}`,
+    // Jira is removing the legacy /search route; /search/jql is the current
+    // enhanced search endpoint and accepts the same bounded GET query.
+    `/rest/api/3/search/jql?${params.toString()}`,
   );
   return data.issues.map((issue) => ({
     key: issue.key,
