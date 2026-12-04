@@ -32,9 +32,7 @@ services:
       INNGEST_SIGNING_KEY: ${INNGEST_SIGNING_KEY:?Set INNGEST_SIGNING_KEY in .env}
     volumes:
       - inngest-data:/var/lib/inngest
-    # The dashboard has no authentication: reach it through an SSH tunnel.
-    ports:
-      - "127.0.0.1:${INNGEST_PORT:-8288}:8288"
+    # The dashboard has no authentication, so keep it internal to the stack.
 
   app:
     build:
@@ -70,9 +68,7 @@ services:
       INNGEST_SERVE_ORIGIN: http://app:3000
     volumes:
       - app-storage:/data/storage
-    # Bound to localhost for a reverse proxy on the host that terminates TLS.
-    ports:
-      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    # Dokploy's Traefik proxy reaches this service over its internal network.
 
 volumes:
   postgres-data:
