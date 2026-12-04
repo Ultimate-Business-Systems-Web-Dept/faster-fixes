@@ -70,6 +70,12 @@ model ProjectJiraLink {
   issueTypeId   String
   issueTypeName String
 
+  // Optional parent Epic applied to every Jira issue created from this Faster
+  // Fixes Project. This lets one Jira Project represent a department while
+  // each Faster Fixes Project routes feedback to its matching Jira Epic.
+  jiraEpicKey     String?
+  jiraEpicSummary String?
+
   autoCreateIssues Boolean  @default(true)
   defaultLabels    String[] @default(["faster-fixes"])
 

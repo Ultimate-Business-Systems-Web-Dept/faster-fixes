@@ -55,6 +55,11 @@ export type JiraIssueTypeSummary = {
   description: string | null;
 };
 
+export type JiraEpicSummary = {
+  key: string;
+  summary: string;
+};
+
 type ProjectSearchResponse = {
   values: { id: string; key: string; name: string }[];
   isLast: boolean;
@@ -73,6 +78,10 @@ type CreateMetaIssueTypesResponse = {
 type CreateIssueResponse = {
   id: string;
   key: string;
+};
+
+type JiraSearchResponse = {
+  issues: { key: string; fields: { summary?: string } }[];
 };
 
 type IssueStatusResponse = {
@@ -199,6 +208,28 @@ export async function listJiraIssueTypes(
       name: type.name,
       description: type.description ?? null,
     }));
+}
+
+/** Lists the Epics in a Jira Project for the project-level routing selector. */
+export async function listJiraEpics(
+  accessToken: string,
+  cloudId: string,
+  jiraProjectKey: string,
+): Promise<JiraEpicSummary[]> {
+  const params = new URLSearchParams({
+    jql: `project = \"${jiraProjectKey.replace(/\"/g, '\\\"')}\" AND issuetype = Epic ORDER BY updated DESC`,
+    fields: "summary",
+    maxResults: "100",
+  });
+  const data = await jiraRequest<JiraSearchResponse>(
+    accessToken,
+    cloudId,
+    `/rest/api/3/search?${params.toString()}`,
+  );
+  return data.issues.map((issue) => ({
+    key: issue.key,
+    summary: issue.fields.summary ?? issue.key,
+  }));
 }
 
 /**
@@ -429,6 +460,7 @@ export async function createJiraIssue(
     summary: string;
     description: AdfDocument;
     labels: string[];
+    epicKey?: string | null;
   },
 ): Promise<{ id: string; key: string; statusCategory: string }> {
   let created: CreateIssueResponse;
@@ -446,6 +478,7 @@ export async function createJiraIssue(
             summary: input.summary,
             description: input.description,
             ...(input.labels.length > 0 ? { labels: input.labels } : {}),
+            ...(input.epicKey ? { parent: { key: input.epicKey } } : {}),
           },
         },
       },

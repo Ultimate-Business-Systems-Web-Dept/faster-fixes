@@ -39,6 +39,8 @@ import { listAccessibleJiraProjects } from "./settings/_services/list-accessible
 import { ListAccessibleJiraProjectsSchema } from "./settings/_services/list-accessible-jira-projects.schema";
 import { listJiraIssueTypesForProject } from "./settings/_services/list-jira-issue-types-for-project";
 import { ListJiraIssueTypesForProjectSchema } from "./settings/_services/list-jira-issue-types-for-project.schema";
+import { listJiraEpicsForProject } from "./settings/_services/list-jira-epics-for-project";
+import { ListJiraEpicsForProjectSchema } from "./settings/_services/list-jira-epics-for-project.schema";
 import { unlinkJiraProject } from "./settings/_services/unlink-jira-project";
 import { UnlinkJiraProjectSchema } from "./settings/_services/unlink-jira-project.schema";
 import { updateProjectJiraLink } from "./settings/_services/update-project-jira-link";
@@ -607,6 +609,11 @@ export const projectsRouter = router({
           userId: ctx.session.user.id,
         }),
       ),
+    listEpics: protectedProcedure
+      .input(ListJiraEpicsForProjectSchema)
+      .query(({ input, ctx }) =>
+        listJiraEpicsForProject({ ...input, userId: ctx.session.user.id }),
+      ),
     linkProject: protectedProcedure
       .input(LinkJiraProjectSchema)
       .use(enforceFeature("jiraIntegration"))
@@ -630,6 +637,8 @@ export const projectsRouter = router({
           projectId: input.projectId,
           autoCreateIssues: input.autoCreateIssues,
           defaultLabels: input.defaultLabels,
+          jiraEpicKey: input.jiraEpicKey,
+          jiraEpicSummary: input.jiraEpicSummary,
           userId: ctx.session.user.id,
         }),
       ),

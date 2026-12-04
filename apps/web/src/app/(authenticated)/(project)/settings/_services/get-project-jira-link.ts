@@ -36,6 +36,8 @@ export async function getProjectJiraLink(
       jiraProjectName: true,
       issueTypeId: true,
       issueTypeName: true,
+      jiraEpicKey: true,
+      jiraEpicSummary: true,
       autoCreateIssues: true,
       defaultLabels: true,
       linkHealthIssue: true,

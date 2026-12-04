@@ -8,6 +8,8 @@ export async function updateProjectJiraLink(
     projectId,
     autoCreateIssues,
     defaultLabels,
+    jiraEpicKey,
+    jiraEpicSummary,
     userId,
   }: UpdateProjectJiraLinkInput & { userId: string },
   db: typeof prisma = prisma,
@@ -37,6 +39,8 @@ export async function updateProjectJiraLink(
     data: {
       ...(autoCreateIssues !== undefined && { autoCreateIssues }),
       ...(defaultLabels !== undefined && { defaultLabels }),
+      ...(jiraEpicKey !== undefined && { jiraEpicKey }),
+      ...(jiraEpicSummary !== undefined && { jiraEpicSummary }),
     },
   });
 

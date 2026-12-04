@@ -9,6 +9,8 @@ export const UpdateProjectJiraLinkSchema = z.object({
   projectId: z.string(),
   autoCreateIssues: z.boolean().optional(),
   defaultLabels: z.array(JiraLabelSchema).optional(),
+  jiraEpicKey: z.string().min(1).nullable().optional(),
+  jiraEpicSummary: z.string().min(1).nullable().optional(),
 });
 
 export type UpdateProjectJiraLinkInput = z.infer<

@@ -6,6 +6,7 @@ import type { GetProjectJiraLinkOutput } from "../../_services/get-project-jira-
 import { UnlinkJiraProjectButton } from "./unlink-project/unlink-jira-project-button.client";
 import { AutoCreateIssuesSwitch } from "./update-link/auto-create-issues-switch.client";
 import { DefaultLabelsEditor } from "./update-link/default-labels-editor.client";
+import { DefaultEpicSelector } from "./update-link/default-epic-selector.client";
 
 // Keyed on ProjectJiraLink.linkHealthIssue. Each reason gets its own copy because
 // the remedy differs: drift needs the link re-picked, a failed webhook refresh
@@ -65,6 +66,13 @@ export function LinkedJiraProjectView({
       />
 
       <DefaultLabelsEditor projectId={projectId} labels={link.defaultLabels} />
+
+      <DefaultEpicSelector
+        projectId={projectId}
+        jiraProjectKey={link.jiraProjectKey}
+        epicKey={link.jiraEpicKey}
+        epicSummary={link.jiraEpicSummary}
+      />
 
       <UnlinkJiraProjectButton projectId={projectId} />
     </div>

@@ -132,6 +132,7 @@ export const createJiraIssue = inngest.createFunction(
         }),
         description,
         labels: link.defaultLabels,
+        epicKey: link.jiraEpicKey,
       });
     } catch (error) {
       // Configuration drift can't be retried away. Mark the link so the settings
